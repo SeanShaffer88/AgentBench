@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 REGISTRY_PATH = HERE / "servers.json"
 LOG_DIR = Path.home() / ".agentbench" / "logs"
 PROTOCOL_VERSION = "2024-11-05"
+VERSION = "1.0.1"
 DEFAULT_TIMEOUT = 20
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 CLEANUP_GRACE = 0.5
@@ -115,7 +116,7 @@ def test_server(server, timeout=DEFAULT_TIMEOUT, popen=subprocess.Popen):
             with proc.stdin, proc.stdout:
                 init = mcp_request(proc, 1, "initialize", deadline, {
                     "protocolVersion": PROTOCOL_VERSION, "capabilities": {},
-                    "clientInfo": {"name": "AgentBench", "version": "1.0.0"}})
+                    "clientInfo": {"name": "AgentBench", "version": VERSION}})
                 mcp_send(proc, {"jsonrpc": "2.0", "method": "notifications/initialized"})
                 tools = mcp_request(proc, 2, "tools/list", deadline)
                 result = (init.get("serverInfo", {}), [tool["name"] for tool in tools["tools"]])

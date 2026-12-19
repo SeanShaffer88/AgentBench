@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.1] - 2026-12-19
 
 ### Fixed
 - Bound the MCP stdio handshake to the configured deadline in both `test` and `tools`.
