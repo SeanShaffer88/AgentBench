@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1] - 2026-12-19
+
+### Fixed
+- Bound the MCP stdio handshake to the configured deadline in both `test` and `tools`.
+- Ignore unrelated JSON-RPC messages, prevent stderr backpressure, and wait for the spawned server process to stop.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

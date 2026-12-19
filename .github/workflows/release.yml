@@ -17,4 +17,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "${{ github.ref_name }}" AgentBench-${{ github.ref_name }}.zip --clobber || gh release create "${{ github.ref_name }}" AgentBench-${{ github.ref_name }}.zip --title "${{ github.ref_name }}" --generate-notes
+          tag="$GITHUB_REF_NAME"
+          asset="AgentBench-$tag.zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            assets=$(gh release view "$tag" --json assets --jq '.assets[].name')
+            if grep -Fxq "$asset" <<< "$assets"; then
+              echo "Release already has $asset; preserving the verified upload."
+            else
+              gh release upload "$tag" "$asset"
+            fi
+          else
+            gh release create "$tag" "$asset" --title "$tag" --generate-notes
+          fi
