@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "servers": [
+    {
+      "name": "filesystem",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem"
+      ],
+      "description": "Local file access for allowed folders. Set ALLOWED_PATHS before use.",
+      "env": []
+    },
+    {
+      "name": "memory",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "description": "Knowledge graph memory for agents.",
+      "env": []
+    },
+    {
+      "name": "fetch",
+      "transport": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "description": "Web fetch as MCP tools.",
+      "env": []
+    },
+    {
+      "name": "github",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "description": "GitHub API tools. Needs GITHUB_TOKEN in env.",
+      "env": [
+        "GITHUB_TOKEN"
+      ]
+    },
+    {
+      "name": "sqlite",
+      "transport": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-sqlite",
+        "--db-path",
+        "agentbench.db"
+      ],
+      "description": "SQLite query tools on a local database.",
+      "env": []
+    },
+    {
+      "name": "time",
+      "transport": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-time"
+      ],
+      "description": "Current time and timezone tools.",
+      "env": []
+    }
+  ]
+}
