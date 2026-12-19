@@ -26,14 +26,16 @@ python agentbench.py servers
 python agentbench.py validate
 python agentbench.py validate github
 python agentbench.py test filesystem
-python agentbench.py tools filesystem
+python agentbench.py tools filesystem --timeout 10
 python agentbench.py models
 python agentbench.py log
 python agentbench_gui.py
 ```
 
 ## Good to know
-- Tests start the server process, then stop it. No server stays running.
+- Both `test` and `tools` use one 20-second deadline for `initialize` and `tools/list`. Set `--timeout SECONDS` to change it. Starting a process cannot always be interrupted by the OS, and stopping the child has a short, separate cleanup period.
+- Tests stop the direct process they start. If a launcher creates detached descendants, AgentBench does not manage them.
+- MCP stdio responses must use UTF-8, one JSON-RPC message per line. AgentBench ignores unrelated messages, limits each line to 8 MiB, and discards server stderr so logging cannot block the test.
 - Set tokens in your own env. AgentBench never stores secrets.
 - The log is local only. Nothing leaves your PC except the Ollama call to localhost and the servers you test.
 
